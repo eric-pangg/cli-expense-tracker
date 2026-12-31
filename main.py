@@ -29,13 +29,19 @@ class Main:
             print("Invalid price! Only digits are allowed.")
 
     def show_item(self):
-        print(self.tracker.show_items)
+        print(self.tracker.show_items())
+
+    def delete_item(self):
+        print(self.tracker.show_items())
+
 
 
 if __name__ == "__main__":
     app = Main()
     app.main()
     app.new_item()
+    app.show_item()
+    app.delete_item()
 
             
 

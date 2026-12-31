@@ -19,7 +19,7 @@ class Tracker:
         lines = []
         for items in self.expense_list:
             for i, info in enumerate(self.expense_list, start=1):
-                line = f"{i}: {info["name"] - info["price"] - info["category"]}"
+                line = f"{i}: {info["name"]} - {info["price"]} - {info["category"]}"
                 lines.append(line)
         return "\n".join(lines)
                 
