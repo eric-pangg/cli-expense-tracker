@@ -17,12 +17,80 @@ class Tracker:
 
     def show_items(self):
         lines = []
-        for items in self.expense_list:
-            for i, info in enumerate(self.expense_list, start=1):
-                line = f"{i}: {info["name"]} - {info["price"]} - {info["category"]}"
-                lines.append(line)
-        return "\n".join(lines)
+        if len(self.expense_list) != 0:
+            print("List of items: ")
+            for items in self.expense_list:
+                for i, info in enumerate(self.expense_list, start=1):
+                    line = f"{i}: {info["name"]} - {info["price"]} - {info["category"]}"
+                    lines.append(line)
+            return "\n".join(lines)
+        else:
+            return "The list is empty! Add one first."
+
+    def show_total(self):
+        for key, val in self.expense_list.items():
+            if key == "price":
+                total += val
+        return f"Total Price: {total}"
+
+    def empty_check(self):
+        if len(self.expense_list) == 0:
+            print("The list is empty! nothing to delete. Add one first.")
+
+    def del_items(self, del_idx):
+        self.expense_list.pop(del_idx)
+        return "Delete Successfull!"
+
+    def show_filtered_items(self, choice):
+        lines = []
+        total_filtered = 0
+        if len(self.expense_list) != 0:
+            match choice:
+                case "F":
+                    for info in self.expense_list:
+                        if info.get("category") == "F":
+                            line = f"{len(lines) + 1}: {info['name']} - {info['price']}"
+                            lines.append(line)
+                            total_filtered += info["price"]
+                    return "\n".join(lines), total_filtered
+
+                case "D":
+                    for info in self.expense_list:
+                        if info.get("category") == "D":
+                            line = f"{len(lines) + 1}: {info['name']} - {info['price']}"
+                            lines.append(line)
+                            total_filtered += info["price"]
+                    return "\n".join(lines), total_filtered
+
+                case "MSC":
+                    for info in self.expense_list:
+                        if info.get("category") == "MSC":
+                            line = f"{len(lines) + 1}: {info['name']} - {info['price']}"
+                            lines.append(line)
+                            total_filtered += info["price"]
+                    return "\n".join(lines), total_filtered
+
+                case _: # double check
+                    return "Invalid! Only F, D, and MSC is allowed!"
+        else:
+            return "No datas yet! Add one first."
+
                 
+                    
+
+
+
+
+        
+        
+
+        
+
+
+
+
+
+
         
 
         
