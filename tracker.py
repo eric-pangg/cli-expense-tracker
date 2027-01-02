@@ -13,38 +13,40 @@ class Tracker:
             "category": category
         })
         self.next_id += 1
-        return "Item successfully added!"
-
-    def show_items(self):
-        lines = []
-        if len(self.expense_list) != 0:
-            print("List of items: ")
-            for items in self.expense_list:
-                for i, info in enumerate(self.expense_list, start=1):
-                    line = f"{i}: {info["name"]} - {info["price"]} - {info["category"]}"
-                    lines.append(line)
-            return "\n".join(lines)
-        else:
-            return "The list is empty! Add one first."
-
-    def show_total(self):
-        for key, val in self.expense_list.items():
-            if key == "price":
-                total += val
-        return f"Total Price: {total}"
+        return "\nItem successfully added!"
 
     def empty_check(self):
         if len(self.expense_list) == 0:
-            print("The list is empty! nothing to delete. Add one first.")
+            return False
+        else:
+            return True
+
+    def show_items(self):
+        lines = []
+        if self.empty_check() != False:
+            print("\nList of items: ")
+            for i, info in enumerate(self.expense_list, start=1):
+                line = f"{i}: {info["name"]} - {info["price"]} - {info["category"]}"
+                lines.append(line)
+            return "\n".join(lines)
+        else:
+            return "\nThe list is empty! nothing to delete. Add one first."
+
+    def show_total(self):
+        total = 0
+        for item in self.expense_list:
+            total += item["price"]
+        return f"Total Price: {total}"
 
     def del_items(self, del_idx):
         self.expense_list.pop(del_idx)
-        return "Delete Successfull!"
+        return "\nDelete Successfull!"
 
     def show_filtered_items(self, choice):
         lines = []
         total_filtered = 0
-        if len(self.expense_list) != 0:
+        
+        if self.empty_check() != False:            
             match choice:
                 case "F":
                     for info in self.expense_list:
@@ -52,6 +54,8 @@ class Tracker:
                             line = f"{len(lines) + 1}: {info['name']} - {info['price']}"
                             lines.append(line)
                             total_filtered += info["price"]
+                    if len(lines) == 0:
+                        lines.append("No filtered result! Add one first.")
                     return "\n".join(lines), total_filtered
 
                 case "D":
@@ -60,7 +64,10 @@ class Tracker:
                             line = f"{len(lines) + 1}: {info['name']} - {info['price']}"
                             lines.append(line)
                             total_filtered += info["price"]
+                    if len(lines) == 0:
+                        lines.append("No filtered result! Add one first.")
                     return "\n".join(lines), total_filtered
+                    
 
                 case "MSC":
                     for info in self.expense_list:
@@ -68,12 +75,16 @@ class Tracker:
                             line = f"{len(lines) + 1}: {info['name']} - {info['price']}"
                             lines.append(line)
                             total_filtered += info["price"]
+                    if len(lines) == 0:
+                        lines.append("No filtered result! Add one first.")
                     return "\n".join(lines), total_filtered
+                    
 
                 case _: # double check
-                    return "Invalid! Only F, D, and MSC is allowed!"
+                    return "\nInvalid! Only F, D, and MSC is allowed!", 0
+                
         else:
-            return "No datas yet! Add one first."
+            return "\nNo datas yet! Add one first."
 
                 
                     
