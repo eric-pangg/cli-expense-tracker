@@ -1,8 +1,9 @@
 # Main logic: add, del, filter, total.
+from storage import save_data, load_data
 
 class Tracker:
     def __init__(self):
-        self.expense_list = []
+        self.expense_list = load_data()
         self.next_id = 1 # ID starts at 1
 
     def add_item(self, item_name, price, category):
@@ -13,6 +14,7 @@ class Tracker:
             "category": category
         })
         self.next_id += 1
+        save_data(self.expense_list)
         return "\nItem successfully added!"
 
     def empty_check(self):
